@@ -24,16 +24,6 @@ plt.rcParams['figure.figsize'] = (10, 6)
 def load_data(filepath='data/heart.csv'):
     """
     Load the heart disease dataset
-    
-    Theory: Data loading is the first step in any ML pipeline. We use pandas
-    because it provides efficient data structures (DataFrame) for handling
-    tabular data with mixed types (numerical and categorical).
-    
-    Args:
-        filepath (str): Path to the CSV file
-        
-    Returns:
-        pd.DataFrame: Loaded dataset
     """
     try:
         df = pd.read_csv(filepath)
@@ -47,21 +37,6 @@ def load_data(filepath='data/heart.csv'):
 def preprocess_data(df, target_column='target'):
     """
     Preprocess the dataset for machine learning
-    
-    Theory: Preprocessing is crucial because:
-    1. Features have different scales (age: 29-77, cholesterol: 126-564)
-    2. Many ML algorithms (SVM, KNN, Neural Networks) are sensitive to scale
-    3. StandardScaler transforms features to have mean=0, std=1
-    
-    Mathematical formula: z = (x - μ) / σ
-    where μ is mean, σ is standard deviation
-    
-    Args:
-        df (pd.DataFrame): Input dataframe
-        target_column (str): Name of target column
-        
-    Returns:
-        tuple: (X_scaled, y, scaler, feature_names)
     """
     # Separate features and target
     X = df.drop(target_column, axis=1)
@@ -82,20 +57,6 @@ def preprocess_data(df, target_column='target'):
 def plot_confusion_matrix(y_true, y_pred, model_name, save_path=None):
     """
     Plot confusion matrix for model predictions
-    
-    Theory: Confusion Matrix shows:
-    - True Positives (TP): Correctly predicted disease
-    - True Negatives (TN): Correctly predicted no disease
-    - False Positives (FP): Predicted disease, but actually healthy (Type I error)
-    - False Negatives (FN): Predicted healthy, but actually has disease (Type II error)
-    
-    In medical diagnosis, FN is more dangerous (missing a disease)
-    
-    Args:
-        y_true: Actual labels
-        y_pred: Predicted labels
-        model_name (str): Name of the model
-        save_path (str): Path to save the plot
     """
     cm = confusion_matrix(y_true, y_pred)
     
@@ -118,24 +79,6 @@ def plot_confusion_matrix(y_true, y_pred, model_name, save_path=None):
 def plot_roc_curve(y_true, y_pred_proba, model_name, save_path=None):
     """
     Plot ROC curve (Receiver Operating Characteristic)
-    
-    Theory: ROC Curve shows the tradeoff between:
-    - True Positive Rate (TPR) = Sensitivity = TP / (TP + FN)
-      How many actual positives we catch
-    - False Positive Rate (FPR) = 1 - Specificity = FP / (FP + TN)
-      How many negatives we wrongly classify as positive
-    
-    AUC (Area Under Curve):
-    - AUC = 1.0: Perfect classifier
-    - AUC = 0.5: Random guessing (no better than coin flip)
-    - AUC > 0.9: Excellent model
-    - AUC 0.7-0.9: Good model
-    
-    Args:
-        y_true: Actual labels
-        y_pred_proba: Predicted probabilities
-        model_name (str): Name of the model
-        save_path (str): Path to save the plot
     """
     fpr, tpr, thresholds = roc_curve(y_true, y_pred_proba)
     roc_auc = auc(fpr, tpr)
@@ -164,25 +107,6 @@ def plot_roc_curve(y_true, y_pred_proba, model_name, save_path=None):
 def plot_feature_importance(model, feature_names, model_name, top_n=10, save_path=None):
     """
     Plot feature importance for tree-based models
-    
-    Theory: Feature importance tells us which features contribute most to predictions.
-    
-    For tree-based models (Random Forest, XGBoost):
-    - Based on how much each feature decreases impurity (Gini/Entropy)
-    - Higher value = more important for making predictions
-    
-    Why important:
-    1. Model interpretability - understand what drives predictions
-    2. Feature selection - can remove unimportant features
-    3. Domain insights - validate if model learns meaningful patterns
-    4. Medical context - identify key risk factors
-    
-    Args:
-        model: Trained model with feature_importances_ attribute
-        feature_names (list): Names of features
-        model_name (str): Name of the model
-        top_n (int): Number of top features to display
-        save_path (str): Path to save the plot
     """
     if not hasattr(model, 'feature_importances_'):
         print(f"✗ {model_name} does not support feature importance")
@@ -219,22 +143,6 @@ def plot_feature_importance(model, feature_names, model_name, top_n=10, save_pat
 def plot_correlation_heatmap(df, save_path=None):
     """
     Plot correlation heatmap of features
-    
-    Theory: Correlation measures linear relationship between variables.
-    - Correlation coefficient ranges from -1 to +1
-    - +1: Perfect positive correlation (both increase together)
-    - -1: Perfect negative correlation (one increases, other decreases)
-    -  0: No linear relationship
-    
-    Why important:
-    1. Identify multicollinearity (highly correlated features)
-    2. Understand feature relationships
-    3. Feature engineering insights
-    4. Some models (Linear Regression) suffer from multicollinearity
-    
-    Args:
-        df (pd.DataFrame): Input dataframe
-        save_path (str): Path to save the plot
     """
     plt.figure(figsize=(12, 10))
     
@@ -258,17 +166,7 @@ def plot_correlation_heatmap(df, save_path=None):
 def compare_models(results_dict, save_path=None):
     """
     Compare performance metrics across multiple models
-    
-    Theory: Model comparison helps us select the best algorithm.
-    We compare multiple metrics because:
-    - Accuracy alone can be misleading (especially with imbalanced data)
-    - Precision: Of predicted positives, how many are actually positive?
-    - Recall: Of actual positives, how many did we catch?
-    - F1-Score: Harmonic mean of precision and recall (balanced metric)
-    
-    Args:
-        results_dict (dict): Dictionary with model names as keys and metrics as values
-        save_path (str): Path to save the plot
+
     """
     # Convert to DataFrame for easy plotting
     df_results = pd.DataFrame(results_dict).T
@@ -302,31 +200,6 @@ def compare_models(results_dict, save_path=None):
 def print_evaluation_metrics(y_true, y_pred, y_pred_proba, model_name):
     """
     Print comprehensive evaluation metrics
-    
-    Theory: Multiple metrics provide different perspectives:
-    
-    1. Accuracy = (TP + TN) / Total
-       Overall correctness, but misleading with imbalanced data
-    
-    2. Precision = TP / (TP + FP)
-       "When I predict disease, how often am I right?"
-       Important when false positives are costly
-    
-    3. Recall = TP / (TP + FN)
-       "Of all actual disease cases, how many did I catch?"
-       Critical in medical diagnosis (don't miss diseases!)
-    
-    4. F1-Score = 2 * (Precision * Recall) / (Precision + Recall)
-       Harmonic mean, balances precision and recall
-    
-    5. AUC-ROC
-       Overall model quality across all thresholds
-    
-    Args:
-        y_true: Actual labels
-        y_pred: Predicted labels
-        y_pred_proba: Predicted probabilities
-        model_name (str): Name of the model
     """
     from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
     

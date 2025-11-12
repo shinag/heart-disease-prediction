@@ -45,9 +45,7 @@ from utils import (load_data, preprocess_data, plot_confusion_matrix,
 import warnings
 warnings.filterwarnings('ignore')
 
-# Set random seed for reproducibility
-# Theory: Random seed ensures we get same results every time we run
-# Important for debugging and comparing models fairly
+
 RANDOM_STATE = 42
 np.random.seed(RANDOM_STATE)
 
@@ -55,10 +53,6 @@ np.random.seed(RANDOM_STATE)
 def create_directories():
     """
     Create necessary directories for saving outputs
-    
-    Theory: Good project organization
-    - models/ : Save trained model files
-    - visualizations/ : Save plots and charts
     """
     directories = ['models', 'visualizations', 'data']
     for directory in directories:
@@ -70,12 +64,6 @@ def create_directories():
 def load_and_explore_data():
     """
     Load dataset and perform initial exploration
-    
-    Theory: EDA (Exploratory Data Analysis) is crucial
-    - Understand data structure
-    - Check for missing values
-    - Identify patterns and correlations
-    - Detect outliers
     """
     print("\n" + "="*60)
     print("STEP 1: DATA LOADING AND EXPLORATION")
@@ -139,16 +127,6 @@ def load_and_explore_data():
 def prepare_data(df):
     """
     Prepare data for machine learning
-    
-    Theory: Data preparation steps:
-    1. Separate features (X) from target (y)
-    2. Split into train and test sets (80-20 split)
-    3. Scale features (important for many algorithms)
-    
-    Train-Test Split:
-    - Training set: Model learns patterns from this
-    - Test set: Evaluate how well model generalizes to new data
-    - Never train on test data! (data leakage = cheating)
     """
     print("\n" + "="*60)
     print("STEP 2: DATA PREPARATION")
@@ -158,8 +136,6 @@ def prepare_data(df):
     X_scaled, y, scaler, feature_names = preprocess_data(df)
     
     # Train-test split
-    # Why 80-20? Standard practice, provides enough data for both training and testing
-    # stratify=y ensures both sets have same class distribution
     X_train, X_test, y_train, y_test = train_test_split(
         X_scaled, y, test_size=0.2, random_state=RANDOM_STATE, stratify=y
     )
@@ -176,11 +152,6 @@ def train_models(X_train, y_train):
     """
     Train multiple ML models
     
-    Theory: Why multiple models?
-    - Different algorithms have different strengths
-    - No Free Lunch Theorem: No single best algorithm for all problems
-    - Empirical comparison tells us which works best for our data
-    
     Model Selection:
     1. Logistic Regression - Simple, interpretable baseline
     2. Random Forest - Robust, handles non-linearity, feature importance
@@ -193,8 +164,6 @@ def train_models(X_train, y_train):
     print("STEP 3: MODEL TRAINING")
     print("="*60)
     
-    # Define models
-    # Each model has hyperparameters (settings) we choose
     models = {
         'Logistic Regression': LogisticRegression(
             random_state=RANDOM_STATE,
@@ -250,9 +219,6 @@ def train_models(X_train, y_train):
         model.fit(X_train, y_train)
         
         # Cross-validation for robust evaluation
-        # Theory: K-Fold CV (K=5) splits data into 5 parts
-        # Trains 5 times, each time using different part as validation
-        # Average score is more reliable than single train-test split
         cv_scores = cross_val_score(model, X_train, y_train, cv=5, 
                                      scoring='accuracy', n_jobs=-1)
         

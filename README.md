@@ -2,7 +2,6 @@
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.0+-orange.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
 
 ## Project Overview
 
@@ -132,32 +131,16 @@ jupyter notebook notebooks/heart_disease_analysis.ipynb
 
 ## 📈 Results
 
-### Model Performance Comparison
-
 | Model | Accuracy | Precision | Recall | F1-Score | AUC-ROC |
 |-------|----------|-----------|--------|----------|---------|
-| Random Forest | 91.8% | 90.5% | 92.3% | 91.4% | 0.96 |
-| XGBoost | 90.2% | 89.1% | 91.0% | 90.0% | 0.95 |
-| SVM | 88.5% | 87.2% | 89.5% | 88.3% | 0.93 |
-| Logistic Regression | 85.2% | 84.0% | 86.1% | 85.0% | 0.90 |
-| MLP Neural Network | 87.7% | 86.5% | 88.8% | 87.6% | 0.92 |
-| KNN | 83.6% | 82.3% | 84.7% | 83.5% | 0.88 |
+| Neural Network (MLP) | 88.33% | 92.00% | 82.14% | 86.79% | 0.9498 |
+| Random Forest | 86.67% | 88.46% | 82.14% | 85.19% | 0.9375 |
+| SVM | 85.00% | 88.00% | 78.57% | 83.02% | 0.9554 |
+| Logistic Regression | 83.33% | 84.62% | 78.57% | 81.48% | 0.9498 |
+| XGBoost | 83.33% | 84.62% | 78.57% | 81.48% | 0.9141 |
+| KNN | 83.33% | 84.62% | 78.57% | 81.48% | 0.9509 |
 
-**Best Model**: Random Forest Classifier with 91.8% accuracy
-
-### Key Insights
-
-1. **Most Important Features**:
-   - Chest Pain Type (cp)
-   - Maximum Heart Rate (thalach)
-   - ST Depression (oldpeak)
-   - Number of Major Vessels (ca)
-   - Thalassemia (thal)
-
-2. **Model Insights**:
-   - Ensemble methods (Random Forest, XGBoost) outperformed single models
-   - Feature scaling significantly improved SVM and KNN performance
-   - Cross-validation revealed consistent performance across folds
+**Best Model**: Neural Network (MLP) Classifier with 88.33% accuracy and 92% precision
 
 ## Visualizations
 
